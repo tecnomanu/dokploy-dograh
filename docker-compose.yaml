@@ -1,5 +1,6 @@
 services:
   postgres:
+    restart: unless-stopped
     image: pgvector/pgvector:pg17
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
@@ -21,6 +22,7 @@ services:
       - app-network
 
   redis:
+    restart: unless-stopped
     image: redis:7
     environment:
       REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD requerido}
@@ -37,6 +39,7 @@ services:
       - app-network
 
   minio:
+    restart: unless-stopped
     image: minio/minio
     container_name: minio
     command: server /data --console-address ":9001"
@@ -81,6 +84,7 @@ services:
       - /workspace/scripts/run_dograh_init.sh
 
   nginx:
+    restart: unless-stopped
     image: nginx:alpine
     container_name: nginx_https
     profiles: ["remote"]
@@ -120,6 +124,7 @@ services:
       - app-network
 
   api:
+    restart: unless-stopped
     build:
       context: https://github.com/tecnomanu/dograh.git#fix/chan-websocket-bridge-on-latest
       dockerfile: api/Dockerfile
@@ -205,6 +210,7 @@ services:
       - app-network
 
   ui:
+    restart: unless-stopped
     build:
       context: https://github.com/tecnomanu/dograh.git#fix/chan-websocket-bridge-on-latest
       dockerfile: ui/Dockerfile
