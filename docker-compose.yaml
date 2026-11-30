@@ -40,7 +40,8 @@ services:
 
   minio:
     restart: unless-stopped
-    image: minio/minio
+    # MinIO stopped publishing images; Dograh builds this one from the community fork.
+    image: dograhai/minio:2026.09.22
     container_name: minio
     command: server /data --console-address ":9001"
     environment:
